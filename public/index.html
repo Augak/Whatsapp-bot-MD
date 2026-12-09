@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="KASTINE-MD is a multi-user WhatsApp automation control panel.">
+  <meta property="og:title" content="KASTINE-MD — WhatsApp automation">
+  <meta property="og:description" content="Connect and manage your own WhatsApp bot session.">
+  <meta property="og:type" content="website">
+  <title>KASTINE-MD — Control panel</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="KASTINE-MD home"><span class="brand-mark">K</span><span>KASTINE<span class="muted">-MD</span><small>WHATSAPP AUTOMATION</small></span></a>
+    <span class="status-pill"><i></i> CONTROL PANEL</span>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">INDEPENDENT MULTI-USER PLATFORM</p>
+      <h1>Your WhatsApp.<br><span>Your session. Your control.</span></h1>
+      <p class="lead">Connect your own WhatsApp account and manage its bot session from one simple dashboard.</p>
+    </section>
+    <section class="panel" id="login-panel">
+      <div class="panel-heading"><div><p class="eyebrow">ACCOUNT ACCESS</p><h2>Sign in</h2></div><span class="step">01</span></div>
+      <label for="token">Your private access token</label>
+      <input id="token" type="password" autocomplete="off" placeholder="Paste the token supplied by the administrator">
+      <button id="login-btn" class="primary">Continue <span>→</span></button>
+      <p class="hint">Access is provisioned by the platform administrator. Never share your token.</p>
+      <p class="error" id="login-error" role="alert"></p>
+    </section>
+    <section class="panel hidden" id="dashboard">
+      <div class="panel-heading"><div><p class="eyebrow">SESSION MANAGER</p><h2>Connect a device</h2></div><span class="step">02</span></div>
+      <div class="field-grid">
+        <div><label for="node">Server</label><select id="node"></select></div>
+        <div><label for="phone">WhatsApp number</label><input id="phone" inputmode="tel" placeholder="2567XXXXXXXX"></div>
+      </div>
+      <p class="hint">Enter the full international number without spaces. Use a number you own or are authorized to manage.</p>
+      <button id="pair-btn" class="primary">Generate pairing code <span>→</span></button>
+      <div class="session-card">
+        <div class="session-head"><span>SESSION STATUS</span><strong id="status">Disconnected</strong></div>
+        <div id="pair-output" class="pair-output">Your pairing details will appear here.</div>
+        <img id="qr" class="qr hidden" alt="WhatsApp device pairing QR code">
+        <p class="hint" id="session-note">Keep this page open while pairing is in progress.</p>
+      </div>
+      <button id="disconnect-btn" class="secondary">Disconnect session</button>
+      <button id="logout-btn" class="text-button">Sign out</button>
+      <p class="error" id="app-error" role="alert"></p>
+    </section>
+    <section class="notice">
+      <strong>Use responsibly</strong>
+      <p>Only connect accounts you control or have permission to manage. Avoid bulk messaging, unsolicited messages and behavior that violates WhatsApp rules. This project uses an unofficial WhatsApp Web library; connections may be interrupted or restricted by WhatsApp.</p>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> KASTINE-MD <span>·</span> Built by Kastine Augak</footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
